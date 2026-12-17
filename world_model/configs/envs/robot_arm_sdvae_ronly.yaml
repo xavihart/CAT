@@ -1,0 +1,54 @@
+# Control-aware tokenizer (pred+SIGReg) SD-VAE latents + causal DiT-S on robot_arm, anorm actions.
+# seq_len 17 to horizon-match the released Wan-VAE baseline eval (Wan needs T = 1 mod 4).
+model_name: "VideoDiT"
+dynamics_class: "DiffusionForcing_WM"
+model_config:
+  in_channels: 4
+  patch_size: 2
+  action_dim: 7
+  action_compress_rate: 1
+  temporal_compress_rate: 1
+  max_frames: 17
+  dim: 768
+  num_heads: 12
+  num_layers: 10
+  action_dropout_prob: 0.0
+  temporal_causal: true
+  use_flash_attn: true
+  action_conditioning: adaLN
+  action_bias:  [0.0009, 0.0668, 0.0015, 0.0473, 0.0, -0.0717, 0.0062]
+  action_scale: [25.4, 7.9, 38.8, 8.2, 222.2, 5.9, 16.4]
+  vae_name: "SDVAE"
+  vae_config: ["${WMVAE_PROJ}/sdvae_ar/ckpts/lewm_ft_ronly_arm/best.pt", 0.997]
+  scheduler: "FlowMatch"
+  training_timesteps: 1000
+  motion_weighting_gamma: 0.0
+  focal_alpha: 0.0
+dataset:
+  name: robot_arm
+  seq_len: 17
+  obs_shape: [3, 240, 240]
+  offline_latent: true
+  latent_root: ${WMVAE_PROJ}/sdvae_ar/latents_lewm_ft_ronly_arm
+  train_size: null
+  ind_test_size: 50
+  ood_test_size: 50
+  test_middle_window: true
+  test_seed: 1234
+training:
+  batch_size: 12
+  learning_rate: 1e-4
+  num_epochs: 1000
+  total_steps: 60000
+  num_workers: 8
+  grad_clip: 1.0
+  val_freq: 5000
+  log_freq: 10
+  checkpoint_freq: 2000
+  gen_mode: parallel
+  inference_steps: 50
+wandb:
+  project: "AC-WM-Phys"
+  run_name: "SDVAE_lewm_ronly_robot_arm"
+distributed:
+  use_fsdp: false

@@ -1,0 +1,52 @@
+# SD-VAE per-frame + ACTION-NORMALIZED causal DiT-S on clothmove (for the interactive demo).
+# z_t <-> frame_t exactly (temporal_compress_rate 1), 1 action per latent frame.
+model_name: "VideoDiT"
+dynamics_class: "DiffusionForcing_WM"
+model_config:
+  in_channels: 4               # SD-VAE latent channels
+  patch_size: 2                # 30x30 -> 15x15 tokens
+  action_compress_rate: 1
+  temporal_compress_rate: 1
+  max_frames: 37
+  dim: 768
+  num_heads: 12
+  num_layers: 10
+  action_dropout_prob: 0.0
+  temporal_causal: true
+  use_flash_attn: true
+  action_conditioning: adaLN
+  action_bias:  [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+  action_scale: [1523.0, 1570.0, 1212.0, 0.0, 1522.0, 1584.0, 1213.0, 0.0]
+  vae_name: "SDVAE"
+  vae_config: []
+  scheduler: "FlowMatch"
+  training_timesteps: 1000
+  motion_weighting_gamma: 0.0
+  focal_alpha: 0.0
+dataset:
+  name: clothmove
+  seq_len: 16
+  obs_shape: [3, 240, 240]
+  offline_latent: true
+  train_size: null
+  ind_test_size: 50
+  ood_test_size: 50
+  test_middle_window: true
+  test_seed: 1234
+training:
+  batch_size: 12
+  learning_rate: 1e-4
+  num_epochs: 1000
+  total_steps: 60000
+  num_workers: 8
+  grad_clip: 1.0
+  log_freq: 10
+  val_freq: 5000
+  checkpoint_freq: 2000
+  gen_mode: parallel
+  inference_steps: 50
+wandb:
+  project: "AC-WM-Phys"
+  run_name: "SDVAE_anorm_clothmove"
+distributed:
+  use_fsdp: false
