@@ -4,7 +4,7 @@
 
 **CAT** adapts the image tokenizer of a latent video world model so that its latents are easy to predict under actions.
 
-[**Paper (coming soon)**](#citation) &nbsp;|&nbsp; [**Project Page**](https://xavihart.github.io/CAT/) &nbsp;|&nbsp; [**Checkpoints**](#checkpoints) &nbsp;|&nbsp; [**Citation**](#citation)
+[**Paper (arXiv:2612.28335)**](https://arxiv.org/abs/2612.28335) &nbsp;|&nbsp; [**Project Page**](https://xavihart.github.io/CAT/) &nbsp;|&nbsp; [**Checkpoints**](#checkpoints) &nbsp;|&nbsp; [**Citation**](#citation)
 
 <img src="assets/teaser.png" width="95%">
 
@@ -179,7 +179,7 @@ remains under Apache-2.0. Released checkpoints are fine-tuned from `stabilityai/
 @article{xue2026cat,
   title   = {Control-Aware Tokenization for Video World Models of Physical Interaction},
   author  = {Xue, Haotian and Moukheiber, Lama and Chen, Yongxin},
-  journal = {arXiv preprint (coming soon)},
+  journal = {arXiv preprint arXiv:2612.28335},
   year    = {2026}
 }
 ```
